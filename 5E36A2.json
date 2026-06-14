@@ -1,0 +1,29 @@
+{
+    "room_id": "5E36A2",
+    "version": 19,
+    "phase": "playing",
+    "current_player": 2,
+    "player1_name": "angeline",
+    "player2_name": "saloange",
+    "pits": [
+        3,
+        1,
+        3,
+        3,
+        0,
+        1,
+        5,
+        3,
+        7,
+        2,
+        6,
+        6
+    ],
+    "store": [
+        1,
+        7
+    ],
+    "last_message": "Tour de saloange",
+    "created_at": 1781188575,
+    "updated_at": 1781189025
+}

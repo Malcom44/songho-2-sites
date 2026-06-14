@@ -1,0 +1,29 @@
+{
+    "room_id": "65A668",
+    "version": 6,
+    "phase": "playing",
+    "current_player": 2,
+    "player1_name": "malcom",
+    "player2_name": "luis",
+    "pits": [
+        6,
+        5,
+        1,
+        0,
+        6,
+        2,
+        7,
+        6,
+        1,
+        7,
+        5,
+        0
+    ],
+    "store": [
+        0,
+        2
+    ],
+    "last_message": "Tour de luis",
+    "created_at": 1781188518,
+    "updated_at": 1781188578
+}

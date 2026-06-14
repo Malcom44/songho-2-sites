@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Songo — Jeu Mancala Africain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ÉCRAN D'ACCUEIL ===== -->
+  <div id="screen-lobby" class="screen active">
+    <div class="lobby-wrapper">
+      <div class="logo-mark">◈</div>
+      <h1 class="game-title">SONGO</h1>
+      <p class="subtitle">Jeu traditionnel africain • 2 joueurs distants</p>
+
+      <div class="lobby-card">
+        <label class="field-label">Votre nom</label>
+        <input type="text" id="player-name" class="field-input" placeholder="Ex : Kofi" maxlength="16" />
+
+        <div class="lobby-actions">
+          <button class="btn btn-primary" id="btn-create">Créer une partie</button>
+          <div class="divider"><span>ou</span></div>
+          <label class="field-label">Code de la partie</label>
+          <div class="join-row">
+            <input type="text" id="join-code" class="field-input code-input" placeholder="ABC123" maxlength="6" />
+            <button class="btn btn-secondary" id="btn-join">Rejoindre</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="lobby-status" id="lobby-status"></p>
+    </div>
+  </div>
+
+  <!-- ===== ÉCRAN D'ATTENTE ===== -->
+  <div id="screen-waiting" class="screen">
+    <div class="waiting-wrapper">
+      <div class="logo-mark small">◈</div>
+      <h2>Partie créée !</h2>
+      <p>Partagez ce code avec votre adversaire :</p>
+      <div class="room-code" id="display-code">------</div>
+      <div class="pulse-ring"></div>
+      <p class="wait-msg">En attente du joueur 2…</p>
+    </div>
+  </div>
+
+  <!-- ===== ÉCRAN DE JEU ===== -->
+  <div id="screen-game" class="screen">
+
+    <!-- HUD -->
+    <header class="hud">
+      <div class="hud-player" id="hud-p2">
+        <span class="hud-name" id="name-p2">Joueur 2</span>
+        <span class="hud-score" id="score-p2">0</span>
+      </div>
+      <div class="hud-center">
+        <div class="turn-indicator" id="turn-indicator">—</div>
+        <div class="room-badge" id="hud-code"></div>
+      </div>
+      <div class="hud-player right" id="hud-p1">
+        <span class="hud-score" id="score-p1">0</span>
+        <span class="hud-name" id="name-p1">Joueur 1</span>
+      </div>
+    </header>
+
+    <!-- PLATEAU -->
+    <main class="board-wrapper">
+      <div class="board" id="board">
+
+        <!-- Grenier P2 (gauche) -->
+        <div class="store store-p2" id="store-p2">
+          <span class="store-count" id="store-count-p2">0</span>
+          <span class="store-label">Grenier</span>
+        </div>
+
+        <!-- Cases -->
+        <div class="pits-area">
+          <!-- Rangée P2 (en haut, de droite à gauche) -->
+          <div class="row row-p2" id="row-p2">
+            <!-- Générées dynamiquement -->
+          </div>
+          <!-- Rangée P1 (en bas, de gauche à droite) -->
+          <div class="row row-p1" id="row-p1">
+            <!-- Générées dynamiquement -->
+          </div>
+        </div>
+
+        <!-- Grenier P1 (droite) -->
+        <div class="store store-p1" id="store-p1">
+          <span class="store-count" id="store-count-p1">0</span>
+          <span class="store-label">Grenier</span>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- MESSAGE DE STATUT -->
+    <footer class="game-footer">
+      <p class="status-msg" id="status-msg">Début de la partie…</p>
+    </footer>
+
+  </div>
+
+  <!-- ===== ÉCRAN FIN DE PARTIE ===== -->
+  <div id="screen-end" class="screen">
+    <div class="end-wrapper">
+      <div class="trophy">🏺</div>
+      <h2 id="end-title">Partie terminée</h2>
+      <p id="end-subtitle"></p>
+      <div class="end-scores">
+        <div class="end-score-box">
+          <span id="end-name-p1">J1</span>
+          <strong id="end-score-p1">0</strong>
+        </div>
+        <div class="end-score-box">
+          <span id="end-name-p2">J2</span>
+          <strong id="end-score-p2">0</strong>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-restart">Nouvelle partie</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
